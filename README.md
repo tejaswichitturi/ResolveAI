@@ -2,29 +2,6 @@
 
 ResolveAI is a local-first demonstration platform that takes an ambiguous business request through clarification, classification, evidence gathering, product documentation, approval and escalation.
 
-## Quick start (Windows PowerShell)
-
-1. Install Python 3.10+ and optionally Ollama.
-2. Start Ollama and ensure `qwen3:4b` is available:
-   ```powershell
-   ollama pull qwen3:4b
-   ollama serve
-   ```
-   If Ollama is already running as a Windows service, do not start a second server.
-3. Create and activate a virtual environment:
-   ```powershell
-   python -m venv venv
-   .\venv\Scripts\Activate.ps1
-   pip install -r requirements.txt
-   ```
-4. Run:
-   ```powershell
-   python app.py
-   ```
-5. Open http://127.0.0.1:5000
-
-The app uses a deterministic fallback for scenario routing if Ollama is unavailable. AI-generated product clarification uses Ollama when reachable.
-
 ## Five demonstration scenarios
 
 Use the left-side scenario buttons in the UI:
