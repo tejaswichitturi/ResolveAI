@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ResolveAI — Product & Engineering Agent</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-icon">R</div><div><b>ResolveAI</b><small>PRODUCT & ENGINEERING AGENT</small></div></div>
+    <div class="side-label">WORKSPACE</div>
+    <button class="nav active" onclick="showPanel('work')">◈ &nbsp; Workbench</button>
+    <button class="nav" onclick="showPanel('evaluation')">▤ &nbsp; Evaluation</button>
+    <div class="side-label">DEMO SCENARIOS</div>
+    <button class="scenario" onclick="startScenario(1)">01 <span>Ambiguous bug</span></button>
+    <button class="scenario" onclick="startScenario(2)">02 <span>Product requirement</span></button>
+    <button class="scenario" onclick="startScenario(3)">03 <span>Policy vs bug</span></button>
+    <button class="scenario" onclick="startScenario(4)">04 <span>Conflicting requirements</span></button>
+    <button class="scenario" onclick="startScenario(5)">05 <span>Failed resolution</span></button>
+    <div class="sidebar-bottom"><span class="dot"></span> Local sandbox environment<br><small>Production actions disabled</small></div>
+  </aside>
+  <main class="main">
+    <header><div><div class="eyebrow">AUTONOMOUS WORKFLOW</div><h1>Engineering workbench</h1><p>Turn ambiguous business problems into evidence-backed outcomes.</p></div><div class="status"><span class="dot"></span> <span id="health">Checking local AI…</span></div></header>
+    <section id="workPanel">
+      <div class="stats">
+        <div class="stat"><small>ACTIVE REQUEST</small><b id="requestStat">—</b><span>Current session</span></div>
+        <div class="stat"><small>CLASSIFICATION</small><b id="classificationStat">Pending</b><span>Evidence-led decision</span></div>
+        <div class="stat"><small>WORKFLOW STATUS</small><b id="workflowStat">Ready</b><span>Human oversight enabled</span></div>
+      </div>
+      <div class="workspace">
+        <section class="chat-card">
+          <div class="card-head"><div><b>Request conversation</b><small>Context-aware requirement gathering</small></div><span class="live">● LIVE</span></div>
+          <div id="messages" class="messages"><div class="welcome"><div class="orb">✳</div><h2>What should we investigate?</h2><p>Describe a business or engineering problem. I'll clarify, classify and determine the next responsible action.</p></div></div>
+          <div class="composer"><textarea id="userInput" placeholder="e.g. The collection dashboard is showing incorrect numbers…" rows="2"></textarea><button onclick="sendMessage()">Send ↑</button></div>
+          <div class="hint">Enter to send · Shift + Enter for a new line</div>
+        </section>
+        <section class="insight-card">
+          <div class="card-head"><div><b>Decision & evidence</b><small>Structured execution trace</small></div></div>
+          <div id="insights" class="insights"><div class="empty">Results from classification, investigation, approvals and testing will appear here.</div></div>
+          <div class="audit-head">AUDIT TRAIL <button onclick="loadAudit()">Refresh</button></div>
+          <div id="audit" class="audit"><span class="muted">No actions recorded yet.</span></div>
+        </section>
+      </div>
+    </section>
+    <section id="evaluationPanel" class="hidden">
+      <div class="section-title"><div><h2>Scenario evaluation</h2><p>Workflow-level checks for the five required demonstrations.</p></div><button onclick="loadEvaluation()">Run evaluation</button></div>
+      <div id="evalResults" class="eval-grid"></div>
+    </section>
+    <footer>ResolveAI MVP · Evidence before action · Human approval for sensitive changes</footer>
+  </main>
+</div>
+<script src="/static/app.js"></script>
+</body></html>
